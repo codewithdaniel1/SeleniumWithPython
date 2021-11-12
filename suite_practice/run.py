@@ -14,5 +14,20 @@ class CartTests(unittest.TestCase):
     def test_empty_cart(self):
         self.assertEqual(total_cents(325, 0), 0)
 
+
+def return_total(paid_cents, returned_cents):
+    if not 0 <= returned_cents <= paid_cents:
+        raise ValueError("The return must fit inside the payment")
+    return paid_cents - returned_cents
+
+
+class ReturnTests(unittest.TestCase):
+    def test_partial_return(self):
+        self.assertEqual(return_total(975, 325), 650)
+
+    def test_reject_return_above_payment(self):
+        with self.assertRaises(ValueError):
+            return_total(975, 1000)
+
 if __name__ == "__main__":
     unittest.main()
