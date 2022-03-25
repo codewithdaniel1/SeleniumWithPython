@@ -1,3 +1,4 @@
+import argparse
 import unittest
 
 
@@ -30,4 +31,11 @@ class ReturnTests(unittest.TestCase):
             return_total(975, 1000)
 
 if __name__ == "__main__":
-    unittest.main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--suite", choices=("cart", "returns", "all"), default="all")
+    args = parser.parse_args()
+    groups = {"cart": CartTests, "returns": ReturnTests}
+    classes = groups.values() if args.suite == "all" else [groups[args.suite]]
+    tests = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(group) for group in classes)
+    result = unittest.TextTestRunner(verbosity=2).run(tests)
+    raise SystemExit(0 if result.wasSuccessful() else 1)
