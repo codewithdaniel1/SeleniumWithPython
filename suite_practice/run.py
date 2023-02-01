@@ -1,4 +1,6 @@
 import argparse
+import json
+from pathlib import Path
 import unittest
 
 
@@ -23,8 +25,11 @@ def return_total(paid_cents, returned_cents):
 
 
 class ReturnTests(unittest.TestCase):
-    def test_partial_return(self):
-        self.assertEqual(return_total(975, 325), 650)
+    def test_sample_returns(self):
+        path = Path(__file__).with_name("returns.json")
+        for row in json.loads(path.read_text(encoding="utf-8")):
+            with self.subTest(row=row["label"]):
+                self.assertEqual(return_total(row["paid"], row["returned"]), row["balance"])
 
     def test_reject_return_above_payment(self):
         with self.assertRaises(ValueError):

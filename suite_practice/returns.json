@@ -1,0 +1,20 @@
+[
+  {
+    "label": "one of three items",
+    "paid": 975,
+    "returned": 325,
+    "balance": 650
+  },
+  {
+    "label": "full return",
+    "paid": 975,
+    "returned": 975,
+    "balance": 0
+  },
+  {
+    "label": "no return yet",
+    "paid": 975,
+    "returned": 0,
+    "balance": 975
+  }
+]
