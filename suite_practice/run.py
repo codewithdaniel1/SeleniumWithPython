@@ -38,9 +38,14 @@ class ReturnTests(unittest.TestCase):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--suite", choices=("cart", "returns", "all"), default="all")
+    parser.add_argument("--summary", action="store_true")
     args = parser.parse_args()
     groups = {"cart": CartTests, "returns": ReturnTests}
     classes = groups.values() if args.suite == "all" else [groups[args.suite]]
     tests = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(group) for group in classes)
     result = unittest.TextTestRunner(verbosity=2).run(tests)
+    if args.summary:
+        summary = {"suite": args.suite, "tests": result.testsRun,
+                   "failures": len(result.failures), "errors": len(result.errors)}
+        print(json.dumps(summary))
     raise SystemExit(0 if result.wasSuccessful() else 1)
